@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height zero the first row does not exist, so no candidate passes Legal. The source starts at one.",
+      "clause": "literal-array-count",
+      "conclusion": "The cardinality of the filtered finite universe counts each admissible normalized array once.",
+      "definitions": "Fin n × Fin 4 gives the n by four cells and Fin 6 gives the natural values zero through five.",
+      "dependencies": "Finite enumeration and the Decidable instance for Legal supply the inputs to Finset.filter.",
+      "hypotheses": "Legal filters each candidate by the origin, horizontal, both diagonal, and row-major constraints.",
+      "nonvacuity": "The OEIS lists actual admissible arrays for height three and positive terms at heights one and two.",
+      "quantifiers": "Every positive height has its own finite array count, and the series collects the count for each height.",
+      "scope_and_credit": "R. H. Hardin defined the sequence. The normalized representatives are counted directly, with no further quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the existential fails since Fin 0 is empty. Row zero exists at each positive height.",
+      "clause": "upper-left-zero",
+      "conclusion": "When n is positive the unique row of value zero makes the condition exactly the upper-left rule.",
+      "definitions": "The coordinate with row and column both zero is the upper-left cell of the zero-based formal array.",
+      "dependencies": "Only the finite row domain and equality of the array value at column zero enter this condition.",
+      "hypotheses": "The required cell has value zero in the finite six-colour alphabet.",
+      "nonvacuity": "Each three-row array in OEIS EXAMPLE has zero in this cell.",
+      "quantifiers": "The existential ranges over all rows of Fin n with its value constrained to zero.",
+      "scope_and_credit": "The upper-left normalization occurs in Hardin’s NAME and is retained in the four-column count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first horizontal pair is columns zero and one, and the last is columns two and three.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The sum rule is equivalent to excluding colour five minus the other endpoint in the source alphabet.",
+      "definitions": "For j in Fin 3, castSucc and succ index columns with values j and j plus one.",
+      "dependencies": "Legal applies rowLegal to each row and the sum uses the natural values of the Fin 6 entries.",
+      "hypotheses": "The compared colours differ and their natural values have a sum different from five.",
+      "nonvacuity": "The documented top row 0, 1, 5, 2 meets both prohibitions for its three horizontal bonds.",
+      "quantifiers": "For each existing row, rowLegal tests each of the three choices of adjacent columns.",
+      "scope_and_credit": "Hardin’s NAME requires horizontal exclusion and the fixed complement value five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height one has no inter-row bonds. The row guard excludes a comparison beyond the last row.",
+      "clause": "diagonal-bonds",
+      "conclusion": "The two conjuncts enforce Hardin’s diagonal and antidiagonal prohibitions for all adjacent rows.",
+      "definitions": "The column pairs between those rows are j and j plus one, then j plus one and j.",
+      "dependencies": "Legal passes rows i and i plus one to bonds and the bound justifies the second row index.",
+      "hypotheses": "Each compared pair has unequal colours and a natural-value sum different from five.",
+      "nonvacuity": "The three-row arrays in OEIS EXAMPLE have pairs of both diagonal types.",
+      "quantifiers": "For all rows i with i plus one below n, both diagonal pairs are checked for every j in Fin 3.",
+      "scope_and_credit": "Hardin’s NAME specifies both diagonal directions. Equal-column vertical and wraparound pairs are untested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness can lie in the same row to the left or in any earlier row. Absent trigger values impose no requirement.",
+      "clause": "earlier-one",
+      "conclusion": "The witness supplies the required earlier one and the inequality is strict.",
+      "definitions": "Rank four times the row index plus the column index imposes the zero-based row-major order.",
+      "dependencies": "The private order predicate ranges over finite cell pairs and compares their natural-number ranks.",
+      "hypotheses": "The antecedent is exactly the disjunction of values two, three, and four.",
+      "nonvacuity": "The first displayed example has a one before the shown two, three, and four.",
+      "quantifiers": "For each cell with value two, three, or four there must exist a strictly earlier cell of value one.",
+      "scope_and_credit": "This is the first part of Hardin’s row-major rule. The examples allow unused colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A later two does not qualify. An array with no three automatically meets this conjunct.",
+      "clause": "earlier-two",
+      "conclusion": "The witness implements the second order rule alongside the existing earlier-one requirement.",
+      "definitions": "The two cells are compared by the same row-major rank as in the preceding earlier-one rule.",
+      "dependencies": "Both implications belong to the same private order predicate used by Legal.",
+      "hypotheses": "Only a three triggers this conjunct, and the earlier-one conjunct also applies to that three.",
+      "nonvacuity": "In the first pictured array the final two in the top row precedes the three beginning the next row.",
+      "quantifiers": "Each cell whose value is three requires some strictly earlier cell with value two.",
+      "scope_and_credit": "The strict requirement before three is part of Hardin’s normalization and does not require all six colours to occur.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the constant-coefficient convention. Height one still uses the full single-row array rules.",
+      "clause": "series-at-zero",
+      "conclusion": "The extension by zero on the left agrees with the right side, whose factor X makes its constant coefficient zero.",
+      "definitions": "PowerSeries.mk takes the rational cast of the count at each index. Inverse is taken in the formal series ring.",
+      "dependencies": "The origin condition at Target line 23 gives the zero count and the denominator factors justify the inverse.",
+      "hypotheses": "The required first row cannot exist at height zero. Both denominator factors have unit constant coefficient one.",
+      "nonvacuity": "A denominator with constant coefficient one is a unit, so the formal quotient is well defined.",
+      "quantifiers": "The source indexes positive coefficients. PowerSeries.mk also includes the coefficient at natural index zero.",
+      "scope_and_credit": "The starting index is from Hardin’s OFFSET, and the zero constant term is implicit in Barker’s expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum starts at one and the constant term is zero. Both polynomial quadratic terms have exponent two.",
+      "clause": "full-generating-function",
+      "conclusion": "The frozen proposition is Barker’s full empirical generating-function equality in the affirmative direction.",
+      "definitions": "The left side uses the literal count at each index and the right multiplies the stated numerator by the inverse of the product denominator.",
+      "dependencies": "The rational series operations and finite count are the same ones used in the fixed Lean result.",
+      "hypotheses": "The numerals 5, 240 and 2048 and the denominator coefficients 16, 112 and 1024 preserve the signs and powers from FORMULA.",
+      "nonvacuity": "OEIS gives initial counts 10, 800 and 78336. The conjecture addresses every later coefficient as well.",
+      "quantifiers": "Equality in the rational formal series ring compares every coefficient, including all positive heights.",
+      "scope_and_credit": "Barker proposed the generating function. The cited Trureturing declaration later proved the full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99f5bc3b9bd67051e533d8181a5e30cc6e30a1877697ec9f09a941d04cab30da",
+  "repository": "lean4human/L4H-20261210-131530-EBDD-barker-hardin-a233170-four-column-generating-function",
+  "reviewer_operation": "site-review-cWmGD2lYG6vIAUrE7MRD2FWMcOpxl_MBxQTIdsaLI9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A233170 revision 10 supplies the array specification in NAME, the starting index in OFFSET, the initial values in DATA and Barker’s complete conjectural expression in FORMULA. The frozen manuscript and Lean preserve each rule and the whole equality, with zero as the formal series constant coefficient. The other empirical line is a recurrence for the same count and is equivalent with its listed initial data. A233174 concerns a distinct scope. The affirmative equality is Barker’s external question.",
+  "source_digest": "00678ab73976d13199057020762975b026f986d4a53e93e4a5a4b04839314058",
+  "target_id": "proposition"
+}
