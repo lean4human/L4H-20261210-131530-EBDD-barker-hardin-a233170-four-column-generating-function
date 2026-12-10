@@ -24,6 +24,30 @@
           "value": "该有理生成函数确定每个正高度的精确计数。其分母给出三阶递推关系，分子确定起始系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The count vanishes at height zero because the upper-left cell does not exist. Height one has horizontal and order constraints but no inter-row bonds.",
+        "correspondence": {
+          "conclusion": "The rational formal series of the literal counts equals the rational expression with numerator 2x(5−240x+2048x²) and denominator (1−16x)(1−112x+1024x²).",
+          "correspondence": "Finite grid indices and successor guards reproduce the indicated cells and bonds. Row-major ranks implement the strict earlier relation. The equality ranges over all series coefficients.",
+          "definitions": "The array domain is Fin n × Fin 4 with values in Fin 6. Each normalized function that meets the stated rules contributes once to the count.",
+          "hypotheses": "The array rules impose upper-left zero and prohibit equal or complementary entries along horizontal and both diagonal bonds. Two implications enforce the earlier-colour conditions in row-major order.",
+          "reviewer": "site-review-cWmGD2lYG6vIAUrE7MRD2FWMcOpxl_MBxQTIdsaLI9E",
+          "scope": "The target is the whole A233170 generating function at fixed width four, with positive height as the series index. The A233174 cross-reference concerns general width.",
+          "source_statement": "OEIS A233170 revision 10 specifies the arrays in NAME and indexing in OFFSET. The dated Empirical g.f. line in FORMULA supplies Barker’s complete conjecture."
+        },
+        "dependencies": "The target uses Mathlib finite enumeration, decidability and rational formal power series. The separate solution uses the pinned Trureturing declaration.",
+        "domains": "The Lean height ranges over natural numbers. Columns use Fin 4 and colours use Fin 6. Coefficients are casts of natural counts to the rationals.",
+        "evidence": {
+          "audit_sha256": "38c16ca73afbfef5c7774c6a5519aaa713b88316d4159227650c7781c3104fcf",
+          "owner_pull_request": 2,
+          "proposal_sha256": "99f5bc3b9bd67051e533d8181a5e30cc6e30a1877697ec9f09a941d04cab30da"
+        },
+        "nonvacuity": "OEIS shows actual arrays and gives initial counts 10, 800 and 78336. The rational denominator is a unit with constant coefficient one.",
+        "preparer": "site-publication-92dec99918bf54611022f113751cb3e7ade5d1c1",
+        "reviewer": "site-review-cWmGD2lYG6vIAUrE7MRD2FWMcOpxl_MBxQTIdsaLI9E",
+        "source_sha256": "00678ab73976d13199057020762975b026f986d4a53e93e4a5a4b04839314058",
+        "target_digest": "e00545e82fc0a0ba7a008f8d4678b0388b900a0997ab2c597a85dfa3981108b7"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "92dec99918bf54611022f113751cb3e7ade5d1c1",
         "sha256": "00678ab73976d13199057020762975b026f986d4a53e93e4a5a4b04839314058"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e00545e82fc0a0ba7a008f8d4678b0388b900a0997ab2c597a85dfa3981108b7"
     }
   }
