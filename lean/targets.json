@@ -31,11 +31,11 @@
         "locator": "OEIS A233170, revision 10, FORMULA, the second line beginning “Empirical g.f.”, credited to Colin Barker on 10 October 2018. The NAME and OFFSET (1,1) give the array definition and starting index.",
         "path": "README.md",
         "prior_credit": "R. H. Hardin defined and tabulated the array count in 2013. Colin Barker recorded the conjectural generating function in 2018. The TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233170DiagonalStrip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full formal power series identity for that literal count.\n\nR. H. Hardin 于 2013 年定义该数组计数并给出数表。Colin Barker 于 2018 年给出经验生成函数。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的上述定理针对该直接计数证明了完整的形式幂级数恒等式。",
-        "revision": "f0f2f8a400c7126efc17016d29eb095b8089781f",
-        "sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba"
+        "revision": "92dec99918bf54611022f113751cb3e7ade5d1c1",
+        "sha256": "00678ab73976d13199057020762975b026f986d4a53e93e4a5a4b04839314058"
       },
       "state": "preparing",
-      "target_digest": "1850e28d772772c5fe62987b6a04acd36b04f2e833644b7427e46a2e5c146c46"
+      "target_digest": "e00545e82fc0a0ba7a008f8d4678b0388b900a0997ab2c597a85dfa3981108b7"
     }
   }
 }
