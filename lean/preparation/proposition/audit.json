@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width stays four at all heights and the extra index zero supplies only the constant coefficient.",
+      "clause": "array-domain",
+      "conclusion": "The coefficients count admissible arrays on precisely this rectangular domain at each height.",
+      "definitions": "A function from Fin n × Fin 4 to Fin 6 gives exactly one of the six stated values to each cell.",
+      "dependencies": "The indexing uses the natural-value interpretation of Fin n, Fin 4 and Fin 6.",
+      "hypotheses": "The series begins at positive height and the cell alphabet consists of the integers zero through five.",
+      "nonvacuity": "A finite Cartesian domain and finite alphabet give a well-defined finite set at each height.",
+      "quantifiers": "The statement covers every positive integer height and every array with the stipulated four columns.",
+      "scope_and_credit": "Hardin specified the domain in the NAME field and the starting index in OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero no row index exists, so the condition excludes the empty array from the count.",
+      "clause": "upper-left-zero",
+      "conclusion": "The condition fixes the top-left cell and imposes zero at the intended position.",
+      "definitions": "At positive height the unique row with index value zero represents the first row of the array.",
+      "dependencies": "The test uses the row and column types in Legal and the zero value of the finite alphabet.",
+      "hypotheses": "The corner condition is a conjunct of Legal for every array included in the count.",
+      "nonvacuity": "At positive heights the cell in row zero and column zero exists and its alphabet contains zero.",
+      "quantifiers": "Each counted array must have a row index with value zero and its column zero must contain zero.",
+      "scope_and_credit": "The top-left zero appears in Hardin’s NAME and in every displayed solution in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three pairs start at columns zero through two, so all horizontal bonds stay within the row.",
+      "clause": "horizontal-neighbours",
+      "conclusion": "The inequalities exclude equality and exactly the complement relation given by five minus the other value.",
+      "definitions": "The two Fin 4 indices are j.castSucc and j.succ, and their entry values are added in natural numbers.",
+      "dependencies": "Legal applies this predicate to every row, and the Fin value map supplies ordinary integer-valued colours.",
+      "hypotheses": "Every constrained pair must have distinct entries and its two numerical values must avoid sum five.",
+      "nonvacuity": "At height one there are three horizontal bonds to test on the only row.",
+      "quantifiers": "Legal applies rowLegal to every row, and rowLegal tests each of the three consecutive column pairs.",
+      "scope_and_credit": "Hardin’s NAME supplies the horizontal rule through its equality and complementary-colour prohibition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one there is no consecutive row pair, and the column range prevents crossing a side boundary.",
+      "clause": "diagonal-neighbours",
+      "conclusion": "Both diagonal directions have the same pair restrictions as the source’s diagonal and antidiagonal adjacency.",
+      "definitions": "The two tests link column j of the first row to j+1 of the next and column j+1 to j of the next.",
+      "dependencies": "Legal applies bonds to exactly the consecutive rows through the successor bound on the row index.",
+      "hypotheses": "Legal requires the bound i.val+1<n, and bonds requires distinct values whose natural sum differs from five.",
+      "nonvacuity": "At height two the single consecutive row pair has three bonds in each diagonal direction.",
+      "quantifiers": "For every row with a successor, the target checks both diagonal bonds for each consecutive column pair.",
+      "scope_and_credit": "Hardin’s NAME explicitly lists both diagonal directions alongside horizontal adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first-position occurrence could have no strictly earlier witness, and absent colours need no witness.",
+      "clause": "earlier-one",
+      "conclusion": "At every occurrence of each named value the array supplies an earlier occurrence of one.",
+      "definitions": "The rank is four times the zero-based row index plus the column index, giving row-major order.",
+      "dependencies": "Normal and the four-column rank are used by Legal alongside the independent adjacency restrictions.",
+      "hypotheses": "The premise holds at a cell containing two, three or four, and otherwise the implication is vacuous.",
+      "nonvacuity": "A row starting with zero then one can contain later two or four as far as this order rule is concerned.",
+      "quantifiers": "For every cell containing two, three or four there is a cell of strictly smaller rank containing one.",
+      "scope_and_credit": "Hardin specifies the precedence in NAME and shows arrays with some of these values absent in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An array with no three satisfies this implication at every cell without requiring a two.",
+      "clause": "earlier-two",
+      "conclusion": "Every three has a preceding two, as required by the second precedence clause in NAME.",
+      "definitions": "The same rank gives the row-major comparison and the witness lies within the same rectangular array.",
+      "dependencies": "This conjunct of Normal uses the same rank and is included in the Legal filter.",
+      "hypotheses": "The colour-three premise triggers this implication in addition to the earlier-one condition.",
+      "nonvacuity": "The source example beginning with the row 0,1,5,2 and three in the next row exhibits an earlier two.",
+      "quantifiers": "Each cell containing three requires some strictly earlier cell containing two.",
+      "scope_and_credit": "The second precedence clause is part of Hardin’s array definition in NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter is empty at height zero and records the single-row case at the first positive index.",
+      "clause": "literal-count",
+      "conclusion": "The quantity a n counts eligible arrays once each, matching the normalized count specified in NAME.",
+      "definitions": "Finset.univ enumerates the functions and the Legal filter retains precisely the admissible arrays.",
+      "dependencies": "The finite enumeration depends on the decidability of Normal and Legal and on the finite function type.",
+      "hypotheses": "Only arrays satisfying the corner, horizontal, diagonal and row-major conditions enter the cardinality.",
+      "nonvacuity": "The first source coefficient is ten, and EXAMPLE explicitly exhibits admissible arrays at height three.",
+      "quantifiers": "For each natural index the cardinality ranges over every function on that index’s rectangular domain.",
+      "scope_and_credit": "Hardin defined and tabulated this count, and the frozen target uses it in Barker’s formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three positive coefficients from DATA are ten, eight hundred and seventy-eight thousand three hundred thirty-six.",
+      "clause": "series-coefficients",
+      "conclusion": "The natural-indexed Lean series therefore represents the same positive-indexed sum with constant term zero.",
+      "definitions": "Each positive coefficient is the finite array count cast to the rationals in the formal series.",
+      "dependencies": "This uses the literal count a, the natural-to-rational cast and the coefficient constructor PowerSeries.mk.",
+      "hypotheses": "The corner condition in Legal is impossible for Fin 0, giving the zero coefficient outside OFFSET.",
+      "nonvacuity": "The source data and examples give genuine counts, and the zero-height convention leaves those counts intact.",
+      "quantifiers": "PowerSeries.mk assigns a coefficient at every natural index and the source sum takes every positive index.",
+      "scope_and_credit": "Hardin’s OFFSET and DATA fix the indexing, and Barker’s numerator also has zero constant coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator begins in degree one and the denominator begins with one, agreeing at the constant coefficient.",
+      "clause": "rational-identity",
+      "conclusion": "The target asserts the displayed equality positively, with precisely the numerator and both denominator factors from FORMULA.",
+      "definitions": "The indeterminate is X over the rationals, and the fraction multiplies its displayed numerator by the inverse denominator.",
+      "dependencies": "The equality uses PowerSeries.mk, X and formal inversion of the factor product in PowerSeries ℚ.",
+      "hypotheses": "The denominator has constant coefficient one, so its inverse is defined in the formal power series ring.",
+      "nonvacuity": "The source gives a positive first coefficient, and the ratio starts with ten times the indeterminate.",
+      "quantifiers": "Equality of formal series asserts equality of every coefficient and covers all positive array heights.",
+      "scope_and_credit": "The second FORMULA line credits this empirical identity to Colin Barker on 10 October 2018.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e26db632c0ff2da4a35965f1ee04d35315a2ad2675083b6af6786780f69df252",
+  "repository": "lean4human/L4H-20261210-131530-EBDD-barker-hardin-a233170-four-column-generating-function",
+  "reviewer_operation": "site-review-pVZZms0hyfemLqEJ-O8sACUlQb6kMg1BQUL1A-i2s4Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched NAME, DATA, OFFSET and both FORMULA lines against the frozen manuscript and Target. The target includes the literal four-column count, all three allowed bond directions, the strict order rules and Barker’s entire positive-height series. The natural index zero contributes zero by the corner rule. The first FORMULA line is recovered for heights at least four by coefficient comparison, with the source DATA giving the three initial values.",
+  "source_digest": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba",
+  "target_id": "proposition"
+}

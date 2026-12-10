@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times4$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying these rules.",
+      "id": "array-domain",
+      "lean_fragment": "private def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper-left entry is $0$.",
+      "id": "upper-left-zero",
+      "lean_fragment": "  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each horizontally adjacent pair and each adjacent pair along either diagonal direction, the two entries are different and their sum is different from $5$.",
+      "id": "horizontal-neighbours",
+      "lean_fragment": "private def rowLegal (c : Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each adjacent pair along either diagonal direction, the two entries are different and their sum is different from $5$.",
+      "id": "diagonal-neighbours",
+      "lean_fragment": "private def bonds (c d : Row) : Prop :=\n  ∀ j : Fin 3,\n    (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 5) ∧\n    (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order, every occurrence of $2$, $3$ or $4$ has an earlier $1$",
+      "id": "earlier-one",
+      "lean_fragment": "private def Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every occurrence of $3$ has an earlier $2$.",
+      "id": "earlier-two",
+      "lean_fragment": "    (A p = 3 → ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each array that meets the rules is counted once.",
+      "id": "literal-count",
+      "lean_fragment": "private def a (n : ℕ) : ℕ := (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 => Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series starts at $n=1$ and has zero constant coefficient.",
+      "id": "series-coefficients",
+      "lean_fragment": "    (PowerSeries.mk fun n => (a n : ℚ)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{2x(5-240x+2048x^2)}{(1-16x)(1-112x+1024x^2)}.\n$$",
+      "id": "rational-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n    (PowerSeries.mk fun n => (a n : ℚ)) =\n      2*X*(5-240*X+2048*X^2)*((1-16*X)*(1-112*X+1024*X^2))⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0f2f8a400c7126efc17016d29eb095b8089781f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the literal finite-array count through the source rules and expresses Barker’s full identity as an equality of rational formal power series.",
+      "credit": "R. H. Hardin defined and tabulated A233170 in 2013. Colin Barker supplied the empirical generating function on 10 October 2018. The pinned TrureTuring declaration proves the full identity.",
+      "motivation": "The rational generating function specifies every positive-height count and recovers the empirical third-order recurrence from its denominator.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times4$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying these rules.\n\n- The upper-left entry is $0$.\n- For each horizontally adjacent pair and each adjacent pair along either diagonal direction, the two entries are different and their sum is different from $5$.\n- In row-major order, every occurrence of $2$, $3$ or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.\n\nDoes the following identity hold in the ring of formal power series $\\mathbb{Q}[[x]]$?\n\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{2x(5-240x+2048x^2)}{(1-16x)(1-112x+1024x^2)}.\n$$",
+      "title": "Barker’s generating-function conjecture for Hardin’s four-column arrays (OEIS A233170)"
+    },
+    "zh": {
+      "contribution": "Lean 按原条目规则定义有限数组的直接计数，并把 Barker 的完整猜想表述为有理系数形式幂级数的恒等式。",
+      "credit": "R. H. Hardin 于 2013 年定义并制表。Colin Barker 于 2018 年 10 月 10 日给出经验生成函数。TrureTuring 固定提交中的声明证明了全恒等式。",
+      "motivation": "该有理生成函数确定每个正高度的数组计数，其分母给出原条目中的三阶经验递推。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列规则的 $n\\times4$ 数组的个数，数组元素取自 $\\{0,1,2,3,4,5\\}$。\n\n- 左上角元素为 $0$。\n- 任意一对水平相邻、主对角方向相邻或副对角方向相邻的元素互不相等，且两数之和不等于 $5$。\n- 按逐行从左至右的顺序读取时，每个 $2$、$3$ 或 $4$ 的前面都出现过 $1$，每个 $3$ 的前面还出现过 $2$。\n\n在有理系数形式幂级数环 $\\mathbb{Q}[[x]]$ 中，以下恒等式是否成立？\n\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{2x(5-240x+2048x^2)}{(1-16x)(1-112x+1024x^2)}.\n$$",
+      "title": "Barker 关于 Hardin 四列数组的生成函数猜想（OEIS A233170）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131530-EBDD-barker-hardin-a233170-four-column-generating-function",
+  "review_scope": {
+    "boundary_cases": "The corner condition removes the empty array at index zero, and height one has no diagonal bonds. The denominator is invertible because its constant coefficient is one.",
+    "correspondence": {
+      "conclusion": "The equality in PowerSeries ℚ asserts the numerator and denominator in Barker’s formula for the entire positive-height series with zero constant term.",
+      "correspondence": "The paired Fin indices model precisely the permitted bond directions, the rank models row-major order, and the numerator and both denominator factors agree term by term.",
+      "definitions": "Fin n × Fin 4 → Fin 6 represents the array and a n is the cardinality of the finite set satisfying Legal.",
+      "hypotheses": "Legal imposes the upper-left zero, forbids equal or complementary values on each horizontal and diagonal bond, and requires the stated strictly earlier colours in row-major order.",
+      "reviewer": "site-review-pVZZms0hyfemLqEJ-O8sACUlQb6kMg1BQUL1A-i2s4Q",
+      "scope": "This target is A233170 FORMULA line two. It determines each coefficient, including the initial values that accompany the separately stated recurrence.",
+      "source_statement": "A233170 FORMULA line two, read with NAME and OFFSET, gives Barker’s conjectural rational series for Hardin’s four-column count."
+    },
+    "dependencies": "The text uses A233170 NAME, OFFSET and FORMULA. The frozen Target uses Mathlib’s finite enumerations and power series. The pinned result belongs to the later proof reference.",
+    "domains": "The height runs through the positive integers in the source. The array entries are zero through five, and all series coefficients are read in the rationals.",
+    "nonvacuity": "Hardin lists ten legal arrays at height one in DATA, and the example displays legal arrays at height three under the stated ordering and adjacency.",
+    "preparer": "site-publication-f0f2f8a400c7126efc17016d29eb095b8089781f",
+    "reviewer": "site-review-pVZZms0hyfemLqEJ-O8sACUlQb6kMg1BQUL1A-i2s4Q",
+    "source_sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba",
+    "target_digest": "1850e28d772772c5fe62987b6a04acd36b04f2e833644b7427e46a2e5c146c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233170, revision 10, FORMULA, the second line beginning “Empirical g.f.”, credited to Colin Barker on 10 October 2018. The NAME and OFFSET (1,1) give the array definition and starting index.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined and tabulated the array count in 2013. Colin Barker recorded the conjectural generating function in 2018. The TrureTuring theorem D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233170DiagonalStrip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full formal power series identity for that literal count.\n\nR. H. Hardin 于 2013 年定义该数组计数并给出数表。Colin Barker 于 2018 年给出经验生成函数。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的上述定理针对该直接计数证明了完整的形式幂级数恒等式。",
+    "revision": "f0f2f8a400c7126efc17016d29eb095b8089781f",
+    "sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba"
+  },
+  "source_digest": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba",
+  "sources": {
+    "README.md": {
+      "sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev Row := Fin 4 → Fin 6\n\nprivate def rowLegal (c : Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5\n\nprivate def bonds (c d : Row) : Prop :=\n  ∀ j : Fin 3,\n    (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 5) ∧\n    (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5)\n\nprivate def Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 1) ∧\n    (A p = 3 → ∃ q, 4*q.1.val + q.2.val < 4*p.1.val + p.2.val ∧ A q = 2)\n\nprivate def Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ i, rowLegal (fun j => A (i,j))) ∧\n  (∀ (i : Fin n) (h : i.val+1<n), bonds (fun j => A (i,j))\n    (fun j => A (⟨i.val+1,h⟩,j))) ∧ Normal A\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Decidable (Normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _)))\nprivate instance {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Decidable (Legal A) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))\nprivate def a (n : ℕ) : ℕ := (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 => Legal A)).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n    (PowerSeries.mk fun n => (a n : ℚ)) =\n      2*X*(5-240*X+2048*X^2)*((1-16*X)*(1-112*X+1024*X^2))⁻¹\n",
+    "state": "preparing",
+    "target_digest": "1850e28d772772c5fe62987b6a04acd36b04f2e833644b7427e46a2e5c146c46"
+  },
+  "target_id": "proposition"
+}
