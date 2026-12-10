@@ -24,6 +24,30 @@
           "value": "该有理生成函数确定每个正高度的精确计数。其分母给出三阶递推关系，分子确定起始系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The corner condition removes the empty array at index zero, and height one has no diagonal bonds. The denominator is invertible because its constant coefficient is one.",
+        "correspondence": {
+          "conclusion": "The equality in PowerSeries ℚ asserts the numerator and denominator in Barker’s formula for the entire positive-height series with zero constant term.",
+          "correspondence": "The paired Fin indices model precisely the permitted bond directions, the rank models row-major order, and the numerator and both denominator factors agree term by term.",
+          "definitions": "Fin n × Fin 4 → Fin 6 represents the array and a n is the cardinality of the finite set satisfying Legal.",
+          "hypotheses": "Legal imposes the upper-left zero, forbids equal or complementary values on each horizontal and diagonal bond, and requires the stated strictly earlier colours in row-major order.",
+          "reviewer": "site-review-pVZZms0hyfemLqEJ-O8sACUlQb6kMg1BQUL1A-i2s4Q",
+          "scope": "This target is A233170 FORMULA line two. It determines each coefficient, including the initial values that accompany the separately stated recurrence.",
+          "source_statement": "A233170 FORMULA line two, read with NAME and OFFSET, gives Barker’s conjectural rational series for Hardin’s four-column count."
+        },
+        "dependencies": "The text uses A233170 NAME, OFFSET and FORMULA. The frozen Target uses Mathlib’s finite enumerations and power series. The pinned result belongs to the later proof reference.",
+        "domains": "The height runs through the positive integers in the source. The array entries are zero through five, and all series coefficients are read in the rationals.",
+        "evidence": {
+          "audit_sha256": "54169d5aa3ff4d5d58fe66de8a1818ea0c6c2e5074f39c8a869cef416f2e94b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e26db632c0ff2da4a35965f1ee04d35315a2ad2675083b6af6786780f69df252"
+        },
+        "nonvacuity": "Hardin lists ten legal arrays at height one in DATA, and the example displays legal arrays at height three under the stated ordering and adjacency.",
+        "preparer": "site-publication-f0f2f8a400c7126efc17016d29eb095b8089781f",
+        "reviewer": "site-review-pVZZms0hyfemLqEJ-O8sACUlQb6kMg1BQUL1A-i2s4Q",
+        "source_sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba",
+        "target_digest": "1850e28d772772c5fe62987b6a04acd36b04f2e833644b7427e46a2e5c146c46"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "f0f2f8a400c7126efc17016d29eb095b8089781f",
         "sha256": "c5280220083b5ea37971f7d7e58d7f9cd261c96c5a39d4955a850a3664e13bba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1850e28d772772c5fe62987b6a04acd36b04f2e833644b7427e46a2e5c146c46"
     }
   }
